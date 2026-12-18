@@ -95,7 +95,7 @@ npm run test:all
 
 | בדיקה | תוצאה | צילום |
 |---|---|---|
-| 01 – BO (חובה) | ✅ עברה | `docs/run/run-screenshot-bo-test-steps.png` |
+| 01 – BO (חובה) | ✅ עברה | `docs/run/run-bo-mandatory.png` |
 | 02 – כפתור "עריכת פריט" אחרי בחירה (בונוס) | ✅ עברה | `docs/run/run-bonus-edit-button.png` |
 | 02 – הכפתור מוצג גם בלי בחירה (BUG-02) | ✅ נכשלה כמצופה (`test.fail`) – הבאג עדיין קיים | `docs/run/run-bonus-bug02-expected-fail.png` |
 | 03 – E2E | ❌ נכשלה על **BUG-08** | `docs/run/run-e2e-bug08-item-not-in-pos.png` |
