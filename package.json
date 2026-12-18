@@ -1,0 +1,16 @@
+{
+  "name": "qa-exercise-posit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Posit QA home exercise – Playwright tests for item add-ons (BO + POS)",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "test": "playwright test tests/01-bo-item-with-group.spec.ts",
+    "test:all": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0"
+  }
+}
