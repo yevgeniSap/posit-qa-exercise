@@ -1,0 +1,49 @@
+
+Running 4 tests using 1 worker
+
+  ok 1 tests\01-bo-item-with-group.spec.ts:8:1 › BO: create item with add-on group – saved with group and min/max (7.2s)
+  ok 2 tests\02-pos-edit-item-button.spec.ts:14:3 › POS: "עריכת פריט" button › shown after choosing an option, and opens the window with the current choice (6.1s)
+  x  3 tests\02-pos-edit-item-button.spec.ts:34:3 › POS: "עריכת פריט" button › shown even when nothing was chosen on the first add (requirement) – BUG-02 (10.4s)
+  x  4 tests\03-e2e-bo-pos-bo.spec.ts:10:1 › E2E: item created in BO, edited in POS before payment, invoice correct in BO (5.1m)
+
+
+  1) tests\03-e2e-bo-pos-bo.spec.ts:10:1 › E2E: item created in BO, edited in POS before payment, invoice correct in BO › POS: refresh all data until the new item arrives (BUG-08: the server catalog is not rebuilt immediately) 
+
+    Error: locator.click: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for locator('#alert-dialog[open]').locator('[data-approve-button]')
+
+
+    Call Log:
+    - Timeout 300000ms exceeded while waiting on the predicate
+
+      30 |         `item ${item.code} is not in the POS after "רענון כל המידע" – see BUG-08`,
+      31 |       ).toBe(true);
+    > 32 |     }).toPass({ timeout: 5 * 60_000, intervals: [30_000] });
+         |        ^
+      33 |     test.info().annotations.push({
+      34 |       type: 'BUG-08 – sync delay',
+      35 |       description: `the new item reached the POS after ${refreshes} refresh(es), ${Math.round((Date.now() - started) / 1000)}s after the first one`,
+        at C:\Users\Lenovo\Desktop\qa-exercise\tests\03-e2e-bo-pos-bo.spec.ts:32:8
+        at C:\Users\Lenovo\Desktop\qa-exercise\tests\03-e2e-bo-pos-bo.spec.ts:21:3
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\03-e2e-bo-pos-bo-E2E-item--cd83a-yment-invoice-correct-in-BO\attachments\trace-3a8c719cd5899b3099c47eac7e9c2601b51acf9e.zip
+    Usage:
+
+        npx playwright show-trace test-results\03-e2e-bo-pos-bo-E2E-item--cd83a-yment-invoice-correct-in-BO\attachments\trace-3a8c719cd5899b3099c47eac7e9c2601b51acf9e.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\03-e2e-bo-pos-bo-E2E-item--cd83a-yment-invoice-correct-in-BO\error-context.md
+
+  Slow test file: tests\03-e2e-bo-pos-bo.spec.ts (5.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests\03-e2e-bo-pos-bo.spec.ts:10:1 › E2E: item created in BO, edited in POS before payment, invoice correct in BO 
+  3 passed (5.6m)
+
+To open last HTML report run:
+
+  npx playwright show-report
+

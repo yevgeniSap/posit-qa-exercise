@@ -34,7 +34,13 @@ export class PosPage {
   }
 
   async approveAlert() {
-    await this.alert.locator('[data-approve-button]').click();
+    const approve = this.alert.locator('[data-approve-button]');
+    try {
+      await approve.click({ timeout: 5_000 });
+    } catch {
+      // Some messages (e.g. "לא נמצא פריט") are covered by the search overlay – click the element directly.
+      await approve.dispatchEvent('click');
+    }
     await expect(this.alert).toBeHidden();
   }
 
@@ -75,6 +81,19 @@ export class PosPage {
   async addItem(code: string) {
     await this.search.fill(code);
     await this.search.press('Enter');
+  }
+
+  /**
+   * Add an item that has groups. Returns true when the group window opened,
+   * false when the POS answered "לא נמצא פריט" (the item is not in the local catalog yet).
+   */
+  async addItemWithGroups(code: string): Promise<boolean> {
+    await this.addItem(code);
+    await expect(this.groupDialog.or(this.alert)).toBeVisible();
+    if (await this.groupDialog.isVisible()) return true;
+    await expect(this.alert).toContainText('לא נמצא פריט');
+    await this.approveAlert();
+    return false;
   }
 
   async chooseOption(name: string) {

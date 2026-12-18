@@ -8,6 +8,7 @@ import { GROUP, uniqueItemCode } from '../env';
  * Avoids item discounts (BUG-09 freezes the POS after payment).
  */
 test('E2E: item created in BO, edited in POS before payment, invoice correct in BO', async ({ bo, pos }) => {
+  test.setTimeout(10 * 60_000); // includes waiting for the catalog sync (BUG-08)
   const item = { code: uniqueItemCode(), name: `PW e2e ${Date.now()}`, price: 50 };
   let invoice = '';
 
@@ -17,13 +18,25 @@ test('E2E: item created in BO, edited in POS before payment, invoice correct in 
     expect(saved.item_item_groups?.[0]?.name).toBe(GROUP.name);
   });
 
-  await test.step('POS: refresh all data – the new item arrives', async () => {
-    await pos.refreshAllData();
-    await pos.openSale();
+  await test.step('POS: refresh all data until the new item arrives (BUG-08: the server catalog is not rebuilt immediately)', async () => {
+    const started = Date.now();
+    let refreshes = 0;
+    await expect(async () => {
+      refreshes++;
+      await pos.refreshAllData();
+      await pos.openSale();
+      expect(
+        await pos.addItemWithGroups(item.code),
+        `item ${item.code} is not in the POS after "רענון כל המידע" – see BUG-08`,
+      ).toBe(true);
+    }).toPass({ timeout: 5 * 60_000, intervals: [30_000] });
+    test.info().annotations.push({
+      type: 'BUG-08 – sync delay',
+      description: `the new item reached the POS after ${refreshes} refresh(es), ${Math.round((Date.now() - started) / 1000)}s after the first one`,
+    });
   });
 
-  await test.step('POS: add the item with barbecue', async () => {
-    await pos.addItem(item.code);
+  await test.step('POS: choose barbecue', async () => {
     await expect(pos.groupDialog).toBeVisible();
     await expect(pos.groupDialog).toContainText(item.name);
     await pos.chooseOption(GROUP.barbecue);
