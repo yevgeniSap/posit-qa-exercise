@@ -31,7 +31,7 @@ test.describe('POS: "עריכת פריט" button', () => {
     await expect(pos.line(BONUS_ITEM_CODE)).toContainText(GROUP.barbecue);
   });
 
-  test('shown even when nothing was chosen on the first add (requirement) – BUG-02', async ({ pos }) => {
+  test('KNOWN BUG-02 – expected to fail until fixed: shown even when nothing was chosen on the first add', async ({ pos }) => {
     test.info().annotations.push({
       type: 'known bug',
       description: 'BUG-02: the button is shown only when the line has child lines. Expected to fail until fixed.',
